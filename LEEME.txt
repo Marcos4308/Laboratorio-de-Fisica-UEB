@@ -1,19 +1,15 @@
-SIMULADOR MCU Y MCUV · UNIDAD EDUCATIVA BOLÍVAR · V2.0
+SIMULADOR MCU Y MCUV – UEB AMBATO – V2.1
 
-PUBLICACIÓN
-Extraiga el ZIP. Publique index.html, manifest.webmanifest, sw.js y ambos iconos juntos en una carpeta de un alojamiento estático HTTPS (por ejemplo GitHub Pages). No cambie los nombres. Comparta la URL pública de index.html o de la carpeta. El ZIP no es una aplicación Android ni una página publicada.
+Esta versión incorpora:
+- Colores institucionales armonizados con el escudo.
+- Escudo institucional en el encabezado y en el panel de simulación.
+- Compatibilidad con celular, tableta, computadora y proyector.
+- Funcionamiento como PWA para GitHub Pages.
 
-ANDROID
-Abra la URL en Chrome. Espere a que termine la primera carga; si aparece Instalar aplicación, pulse el botón o use el menú del navegador. Si solo aparece Añadir a pantalla de inicio, siga esa opción.
+PARA ACTUALIZAR EN GITHUB:
+1. Extraiga este archivo ZIP.
+2. En su repositorio de GitHub, reemplace los archivos anteriores por el contenido de esta carpeta.
+3. Si GitHub pregunta si desea sobrescribir, confirme.
+4. Espere 1 a 3 minutos y recargue su página.
 
-IPHONE / IPAD
-Abra la URL en Safari, toque Compartir y seleccione Añadir a pantalla de inicio (activar Abrir como app web si aparece).
-
-SIN INTERNET
-Después de cargar por primera vez con conexión, compruebe el modo avión y vuelva a abrir la aplicación. La caché depende del navegador y del espacio disponible. Si se elimina, vuelva a cargar con conexión.
-
-USO LOCAL
-El archivo HTML independiente funciona sin Internet en navegadores que permiten abrir HTML local; iOS y algunos gestores de archivos pueden abrir una vista previa sin ejecutar JavaScript. En ese caso use la URL HTTPS.
-
-CONTROLES
-Parámetros, Resultados y Gráficas permiten saltar a cada sección en móvil. Modo proyección oculta parámetros y gráficas. La reproducción conserva el intervalo 0–20 s de la versión original.
+Sugerencia: conserve la versión anterior como respaldo.
