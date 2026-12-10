@@ -1,8 +1,9 @@
 {
-  "name": "Simulador MCU y MCUV - UEB Ambato",
-  "short_name": "MCU-MCUV UEB",
-  "description": "Simulador de movimiento circular uniforme y uniformemente variado de la Unidad Educativa Bolívar.",
+  "name": "Laboratorio Virtual de Física - UEB Ambato",
+  "short_name": "Física UEB",
+  "description": "Simuladores interactivos de Física para Bachillerato.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f4efe3",
   "theme_color": "#111111",

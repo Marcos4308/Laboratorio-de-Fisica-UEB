@@ -1,5 +1,8 @@
-const CACHE='mcu-mcuv-ueb-v21';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./sw.js','./icon-192.png','./icon-512.png','./escudo-ueb.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET') return; e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(resp=>{const copy=resp.clone(); caches.open(CACHE).then(c=>c.put(e.request, copy)).catch(()=>{}); return resp;}).catch(()=>caches.match('./index.html'))))});
+const CACHE='laboratorio-fisica-ueb-v1';
+const assets=['./','./index.html','./mcu.html','./vectores/','./vectores/index.html','./manifest.webmanifest','./escudo-ueb.png','./icon-192.png','./icon-512.png'];
+const scope=new URL(self.registration.scope);
+const assetUrls=new Set(assets.map(p=>new URL(p,scope).href));
+function canonical(url){const u=new URL(url);u.search='';u.hash='';return u.href;}
+self.addEventListener('install',event=>{event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(assets.map(p=>new Request(new URL(p,scope),{cache:'reload'})));await self.skipWaiting();})());});
+self.addEventListener('activate',event=>{event.waitUntil((async()=>{for(const k of await caches.keys()){if(k!==CACHE&&(k.startsWith('laboratorio-fisica-ueb-')||k.startsWith('mcu-mcuv-ueb-')||k.startsWith('vectores-descomp-ueb-')))await caches.delete(k);}await self.clients.claim();})());});
+self.addEventListener('fetch',event=>{const req=event.request;const key=canonical(req.url);if(req.method!=='GET'||!assetUrls.has(key))return;event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const res=await fetch(req);if(res.ok){await cache.put(key,res.clone());return res;}const saved=await cache.match(key);return saved||res;}catch(e){return (await cache.match(key))||new Response('Sin conexión. Abre el laboratorio con Internet para guardar este recurso.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}})());});
