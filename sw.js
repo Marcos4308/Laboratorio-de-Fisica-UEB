@@ -1,5 +1,5 @@
-const CACHE='laboratorio-fisica-ueb-v1';
-const assets=['./','./index.html','./mcu.html','./vectores/','./vectores/index.html','./manifest.webmanifest','./escudo-ueb.png','./icon-192.png','./icon-512.png'];
+const CACHE='laboratorio-fisica-ueb-v2';
+const assets=['./','./index.html','./mcu.html','./vectores/','./vectores/index.html','./gravitacion/','./gravitacion/index.html','./manifest.webmanifest','./escudo-ueb.png','./icon-192.png','./icon-512.png'];
 const scope=new URL(self.registration.scope);
 const assetUrls=new Set(assets.map(p=>new URL(p,scope).href));
 function canonical(url){const u=new URL(url);u.search='';u.hash='';return u.href;}
